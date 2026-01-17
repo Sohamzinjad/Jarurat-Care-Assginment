@@ -1,16 +1,33 @@
-# React + Vite
+# Mini Healthcare Support Web App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Overview
+A concept-level healthcare support web application demonstrating how NGOs can use AI-assisted automation to manage patient support requests and volunteer registrations more efficiently.
 
-Currently, two official plugins are available:
+## Tech Stack
+- React (Vite)
+- JavaScript
+- Vanilla CSS
+- react-router-dom
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Key Features
+- Patient support request form with AI-powered auto-summary (simulated)
+- Volunteer registration with smart matching score
+- Floating FAQ chatbot (MediBot)
+- Responsive, healthcare-focused UI design
 
-## React Compiler
+## AI & Automation Concepts
+- Auto-summary generation for patient triage
+- Smart volunteer matching based on skills
+- FAQ chatbot for instant user assistance
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## NGO Use Case
+This application can help healthcare NGOs:
+- Prioritize patient requests quickly
+- Reduce manual data processing
+- Improve volunteer allocation
+- Provide 24/7 informational support through AI assistants
 
-## Expanding the ESLint configuration
+## Disclaimer
+AI outputs are simulated for demonstration purposes and are not medical advice.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+> Note: This is a logical prototype focused on clarity and effort rather than production deployment.
