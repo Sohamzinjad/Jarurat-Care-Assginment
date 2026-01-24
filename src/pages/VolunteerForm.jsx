@@ -15,8 +15,8 @@ const VolunteerForm = () => {
 
     if (submitted) {
         return (
-            <div className="container" style={{ padding: '4rem 1rem', maxWidth: '600px', textAlign: 'center' }}>
-                <div className="glass-panel" style={{ padding: '3rem 2rem' }}>
+            <div className="container form-container" style={{ textAlign: 'center' }}>
+                <div className="glass-panel form-panel" style={{ padding: '3rem 2rem' }}>
                     <div style={{
                         width: '80px', height: '80px',
                         background: 'rgba(16, 185, 129, 0.1)',
@@ -39,7 +39,7 @@ const VolunteerForm = () => {
                         border: '1px solid var(--primary-light)'
                     }}>
                         <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '0.5rem' }}>AI Matching Score</p>
-                        <div className="flex items-center justify-center gap-xs" style={{ fontSize: '3rem', fontWeight: 'bold', color: 'var(--primary-color)' }}>
+                        <div className="flex items-center justify-center gap-xs ai-match-score">
                             {score}% <Star fill="currentColor" size={24} style={{ color: 'var(--warning-color)' }} />
                         </div>
                         <p style={{ fontSize: '0.8rem', opacity: 0.8 }}>High compatibility with "Emergency Response" unit.</p>
@@ -61,13 +61,13 @@ const VolunteerForm = () => {
     }
 
     return (
-        <div className="container" style={{ padding: '2rem 1rem 4rem', maxWidth: '800px' }}>
-            <h2 style={{ marginBottom: '1rem', textAlign: 'center' }}>Join as a Volunteer</h2>
+        <div className="container form-container">
+            <h2 className="form-title">Join as a Volunteer</h2>
             <p style={{ textAlign: 'center', color: 'var(--text-secondary)', marginBottom: '2rem' }}>
                 Help us make a difference. Fill out the form below.
             </p>
 
-            <div className="glass-panel" style={{ padding: '2rem' }}>
+            <div className="glass-panel form-panel">
                 <form onSubmit={handleSubmit}>
                     <div className="form-group">
                         <label className="form-label">Full Name</label>
@@ -102,7 +102,7 @@ const VolunteerForm = () => {
                         </div>
                     </div>
 
-                    <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '1rem' }}>
+                    <button type="submit" className="btn btn-primary submit-btn">
                         <UserPlus size={18} /> Complete Registration
                     </button>
                 </form>

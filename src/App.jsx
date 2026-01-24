@@ -9,10 +9,10 @@ import VolunteerForm from './pages/VolunteerForm';
 function App() {
   return (
     <Router>
-      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <div className="app-wrapper">
         <Navbar />
 
-        <main style={{ flex: 1 }}>
+        <main className="main-content">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/patient-request" element={<PatientForm />} />
@@ -20,15 +20,9 @@ function App() {
           </Routes>
         </main>
 
-        <footer style={{
-          textAlign: 'center',
-          padding: '2rem',
-          color: 'var(--text-secondary)',
-          fontSize: '0.9rem',
-          background: 'rgba(255,255,255,0.5)'
-        }}>
-          <p style={{ marginBottom: '0.5rem' }}>&copy; {new Date().getFullYear()} MediHelp NGO. All rights reserved.</p>
-          <p style={{ fontSize: '0.8rem', opacity: 0.8, fontStyle: 'italic' }}>
+        <footer className="site-footer">
+          <p className="footer-copy">&copy; {new Date().getFullYear()} MediHelp NGO. All rights reserved.</p>
+          <p className="footer-disclaimer">
             AI-generated insights are for assistance only and not a medical diagnosis.
           </p>
         </footer>

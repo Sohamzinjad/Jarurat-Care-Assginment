@@ -7,20 +7,7 @@ const Home = () => {
         <div style={{ paddingTop: '2rem' }}>
             {/* Hero Section */}
             <section style={{ textAlign: 'center', padding: '4rem 1rem 6rem' }}>
-                <div style={{
-                    display: 'inline-block',
-                    padding: '0.5rem 1rem',
-                    background: 'rgba(255, 255, 255, 0.5)',
-                    backdropFilter: 'blur(4px)',
-                    borderRadius: '2rem',
-                    color: 'var(--primary-color)',
-                    fontWeight: '600',
-                    marginBottom: '1.5rem',
-                    fontSize: '0.9rem',
-                    boxShadow: 'var(--shadow-sm)'
-                }}>
-                    ✨ AI-Powered Healthcare Support
-                </div>
+
 
                 <h1 style={{
                     fontSize: 'clamp(2.5rem, 5vw, 4rem)',

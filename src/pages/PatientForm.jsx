@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Send, FileText, Loader2, Sparkles, CheckCircle } from 'lucide-react';
+import { FileText, Loader2, Sparkles, CheckCircle, Bot } from 'lucide-react';
 
 const PatientForm = () => {
     const [formData, setFormData] = useState({
@@ -36,10 +36,10 @@ const PatientForm = () => {
     };
 
     return (
-        <div className="container" style={{ padding: '2rem 1rem 4rem', maxWidth: '800px' }}>
-            <h2 style={{ marginBottom: '1.5rem', textAlign: 'center' }}>Patient Support Request</h2>
+        <div className="container form-container">
+            <h2 className="form-title">Patient Support Request</h2>
 
-            <div className="glass-panel" style={{ padding: '2rem' }}>
+            <div className="glass-panel form-panel">
                 <form onSubmit={handleSubmit}>
                     <div className="flex flex-col gap-md">
 
@@ -93,8 +93,7 @@ const PatientForm = () => {
 
                         <button
                             type="submit"
-                            className="btn btn-primary"
-                            style={{ width: '100%', marginTop: '1rem' }}
+                            className="btn btn-primary submit-btn"
                             disabled={isSubmitting}
                         >
                             {isSubmitting ? (
@@ -114,16 +113,13 @@ const PatientForm = () => {
 
             {/* AI Summary Result */}
             {summary && (
-                <div className="animate-fade-in" style={{ marginTop: '2rem' }}>
-                    <div className="glass-card" style={{
-                        borderLeft: `4px solid var(--primary-color)`,
-                        background: 'white'
-                    }}>
-                        <div className="flex items-center gap-md" style={{ marginBottom: '1rem' }}>
-                            <div style={{ padding: '0.5rem', background: 'var(--bg-color)', borderRadius: '50%', color: 'var(--primary-color)' }}>
+                <div className="animate-fade-in ai-summary-container">
+                    <div className="glass-card ai-summary-card">
+                        <div className="flex items-center gap-md ai-summary-header">
+                            <div className="ai-icon-wrapper">
                                 <BotIcon />
                             </div>
-                            <h3 style={{ fontSize: '1.25rem' }}>AI Auto-Summary</h3>
+                            <h3>AI Auto-Summary</h3>
                         </div>
 
                         <div className="grid grid-cols-2 gap-md" style={{ marginBottom: '1rem' }}>
@@ -161,14 +157,7 @@ const PatientForm = () => {
 };
 
 const BotIcon = () => (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2 2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"></path>
-        <rect x="2" y="8" width="20" height="16" rx="2" ry="2"></rect>
-        <line x1="9" y1="2" x2="9" y2="4"></line>
-        <line x1="15" y1="2" x2="15" y2="4"></line>
-        <line x1="9" y1="12" x2="9" y2="12.01"></line>
-        <line x1="15" y1="12" x2="15" y2="12.01"></line>
-    </svg>
-)
+    <Bot size={24} />
+);
 
 export default PatientForm;

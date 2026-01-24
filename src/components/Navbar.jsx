@@ -10,43 +10,30 @@ const Navbar = () => {
     const isActive = (path) => location.pathname === path;
 
     return (
-        <nav className="glass-panel" style={{
-            position: 'sticky',
-            top: '1rem',
-            margin: '0 1rem',
-            zIndex: 100,
-            borderRadius: 'var(--border-radius-lg)'
-        }}>
-            <div className="container flex justify-between items-center" style={{ height: '70px' }}>
+        <nav className="glass-panel navbar-sticky">
+            <div className="container flex justify-between items-center navbar-container">
                 {/* Logo */}
-                <Link to="/" className="flex items-center gap-md" style={{ color: 'var(--primary-color)', fontWeight: 'bold', fontSize: '1.25rem' }}>
-                    <div style={{
-                        background: 'linear-gradient(135deg, var(--primary-color), var(--primary-light))',
-                        padding: '8px',
-                        borderRadius: '12px',
-                        color: 'white',
-                        display: 'flex'
-                    }}>
+                <Link to="/" className="navbar-logo">
+                    <div className="logo-icon-wrapper">
                         <HeartPulse size={24} />
                     </div>
-                    <span>MediHelp<span style={{ color: 'var(--text-secondary)', fontWeight: '400' }}>NGO</span></span>
+                    <span>MediHelp<span className="logo-suffix">NGO</span></span>
                 </Link>
 
                 {/* Desktop Menu */}
-                <div className="flex items-center gap-lg" style={{ display: window.innerWidth > 768 ? 'flex' : 'none' }}>
+                <div className="navbar-desktop-menu">
                     <NavLink to="/" icon={<Home size={18} />} label="Home" active={isActive('/')} />
                     <NavLink to="/patient-request" icon={<FileText size={18} />} label="Get Support" active={isActive('/patient-request')} />
                     <NavLink to="/volunteer-register" icon={<UserPlus size={18} />} label="Volunteer" active={isActive('/volunteer-register')} />
 
-                    <button className="btn btn-primary" style={{ padding: '0.5rem 1rem', fontSize: '0.9rem' }}>
+                    <button className="btn btn-primary btn-donate">
                         Donate Now
                     </button>
                 </div>
 
                 {/* Mobile Toggle */}
                 <button
-                    className="btn btn-outline"
-                    style={{ display: window.innerWidth <= 768 ? 'block' : 'none', border: 'none' }}
+                    className="btn btn-outline navbar-mobile-toggle"
                     onClick={() => setIsOpen(!isOpen)}
                 >
                     {isOpen ? <X /> : <Menu />}
@@ -55,7 +42,7 @@ const Navbar = () => {
 
             {/* Mobile Menu */}
             {isOpen && (
-                <div style={{ padding: '1rem', borderTop: '1px solid rgba(0,0,0,0.05)' }} className="animate-fade-in">
+                <div className="animate-fade-in mobile-menu-container">
                     <div className="flex flex-col gap-md">
                         <Link to="/" className="mobile-link" onClick={() => setIsOpen(false)}>Home</Link>
                         <Link to="/patient-request" className="mobile-link" onClick={() => setIsOpen(false)}>Get Support</Link>
@@ -70,27 +57,16 @@ const Navbar = () => {
 const NavLink = ({ to, icon, label, active }) => (
     <Link
         to={to}
-        className="flex items-center gap-xs"
+        className="nav-link"
         style={{
             color: active ? 'var(--primary-color)' : 'var(--text-secondary)',
             fontWeight: active ? '600' : '500',
-            position: 'relative',
-            padding: '0.5rem'
         }}
     >
         {icon}
         {label}
         {active && (
-            <span style={{
-                position: 'absolute',
-                bottom: 0,
-                left: '50%',
-                transform: 'translateX(-50%)',
-                width: '4px',
-                height: '4px',
-                borderRadius: '50%',
-                background: 'var(--primary-color)'
-            }} />
+            <span className="nav-link-indicator" />
         )}
     </Link>
 );

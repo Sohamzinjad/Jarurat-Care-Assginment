@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { MessageCircle, X, Send, Bot } from 'lucide-react';
+import { MessageCircle, X, Bot } from 'lucide-react';
 import '../index.css';
 
 const Chatbot = () => {
@@ -45,51 +45,16 @@ const Chatbot = () => {
             {/* Floating Action Button */}
             <button
                 onClick={toggleChat}
-                className="btn-primary"
-                style={{
-                    position: 'fixed',
-                    bottom: '2rem',
-                    right: '2rem',
-                    borderRadius: '50%',
-                    width: '60px',
-                    height: '60px',
-                    boxShadow: 'var(--shadow-glow)',
-                    zIndex: 1000,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    padding: 0
-                }}
+                className="btn-primary chatbot-fab"
             >
                 {isOpen ? <X size={28} /> : <MessageCircle size={28} />}
             </button>
 
             {/* Chat Window */}
             {isOpen && (
-                <div
-                    className="glass-panel animate-fade-in"
-                    style={{
-                        position: 'fixed',
-                        bottom: '7rem',
-                        right: '2rem',
-                        width: '350px',
-                        maxWidth: 'calc(100vw - 4rem)',
-                        height: '500px',
-                        zIndex: 1000,
-                        display: 'flex',
-                        flexDirection: 'column',
-                        overflow: 'hidden'
-                    }}
-                >
+                <div className="glass-panel animate-fade-in chatbot-window">
                     {/* Header */}
-                    <div style={{
-                        padding: '1rem',
-                        background: 'linear-gradient(135deg, var(--primary-color), var(--primary-light))',
-                        color: 'white',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '0.75rem'
-                    }}>
+                    <div className="chatbot-header">
                         <div style={{ background: 'white', padding: '6px', borderRadius: '50%', color: 'var(--primary-color)' }}>
                             <Bot size={20} />
                         </div>
@@ -100,22 +65,11 @@ const Chatbot = () => {
                     </div>
 
                     {/* Messages Area */}
-                    <div style={{ flex: 1, padding: '1rem', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                    <div className="chatbot-messages">
                         {messages.map((msg) => (
                             <div
                                 key={msg.id}
-                                style={{
-                                    alignSelf: msg.sender === 'user' ? 'flex-end' : 'flex-start',
-                                    background: msg.sender === 'user' ? 'var(--primary-color)' : 'white',
-                                    color: msg.sender === 'user' ? 'white' : 'var(--text-primary)',
-                                    padding: '0.75rem 1rem',
-                                    borderRadius: '1rem',
-                                    borderBottomRightRadius: msg.sender === 'user' ? '2px' : '1rem',
-                                    borderBottomLeftRadius: msg.sender === 'bot' ? '2px' : '1rem',
-                                    maxWidth: '80%',
-                                    boxShadow: 'var(--shadow-sm)',
-                                    fontSize: '0.95rem'
-                                }}
+                                className={`chat-message ${msg.sender}`}
                             >
                                 {msg.text}
                             </div>
@@ -129,24 +83,15 @@ const Chatbot = () => {
                     </div>
 
                     {/* Input / Options Area */}
-                    <div style={{ padding: '1rem', borderTop: '1px solid rgba(0,0,0,0.05)', background: 'rgba(255,255,255,0.5)' }}>
+                    <div className="chatbot-options">
                         <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginBottom: '0.5rem', fontWeight: '500' }}>Suggested Questions:</p>
                         <div className="flex flex-col gap-xs">
                             {faqOptions.map((option, idx) => (
                                 <button
                                     key={idx}
-                                    className="btn-outline"
+                                    className="btn-outline chat-option-btn"
                                     onClick={() => handleOptionClick(option)}
                                     disabled={isTyping}
-                                    style={{
-                                        textAlign: 'left',
-                                        fontSize: '0.85rem',
-                                        padding: '0.5rem',
-                                        justifyContent: 'flex-start',
-                                        borderColor: 'var(--primary-light)',
-                                        color: 'var(--primary-color)',
-                                        background: 'white'
-                                    }}
                                 >
                                     {option.label}
                                 </button>
