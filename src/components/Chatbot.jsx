@@ -41,18 +41,10 @@ const Chatbot = () => {
     ];
 
     return (
-        <>
-            {/* Floating Action Button */}
-            <button
-                onClick={toggleChat}
-                className="btn-primary chatbot-fab"
-            >
-                {isOpen ? <X size={28} /> : <MessageCircle size={28} />}
-            </button>
-
+        <div className="chatbot-container">
             {/* Chat Window */}
             {isOpen && (
-                <div className="glass-panel animate-fade-in chatbot-window">
+                <div className="glass-panel chatbot-window">
                     {/* Header */}
                     <div className="chatbot-header">
                         <div style={{ background: 'white', padding: '6px', borderRadius: '50%', color: 'var(--primary-color)' }}>
@@ -100,7 +92,15 @@ const Chatbot = () => {
                     </div>
                 </div>
             )}
-        </>
+
+            {/* Floating Action Button */}
+            <button
+                onClick={toggleChat}
+                className="chatbot-fab"
+            >
+                {isOpen ? <X size={28} /> : <MessageCircle size={28} />}
+            </button>
+        </div>
     );
 };
 
